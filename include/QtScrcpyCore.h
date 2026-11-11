@@ -109,6 +109,8 @@ public:
     virtual void mouseEvent(const QMouseEvent *from, const QSize &frameSize, const QSize &showSize) = 0;
     virtual void wheelEvent(const QWheelEvent *from, const QSize &frameSize, const QSize &showSize) = 0;
     virtual void keyEvent(const QKeyEvent *from, const QSize &frameSize, const QSize &showSize) = 0;
+    // 主机侧显示旋转角度（0/90/180/270）：只影响游戏模式下鼠标移动方向的换算，不改变手机
+    virtual void setDisplayRotation(int rotation) { Q_UNUSED(rotation); }
 
     virtual void postGoBack() = 0;
     virtual void postGoHome() = 0;

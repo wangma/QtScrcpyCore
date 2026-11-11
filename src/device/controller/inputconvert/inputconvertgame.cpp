@@ -658,6 +658,10 @@ void InputConvertGame::moveCursorTo(const QMouseEvent *from, const QPoint &local
     QPoint posOffset = from->position().toPoint() - localPosPixel;
     QPoint globalPos = from->globalPosition().toPoint();
 #endif
+    // 主机侧旋转显示时，把偏移换算成屏幕方向，保证光标warp到正确的位置
+    if (m_displayRotation != 0) {
+        posOffset = displayDeltaToScreenDelta(QPointF(posOffset.x(), posOffset.y())).toPoint();
+    }
     globalPos -= posOffset;
     //qDebug()<<"move cursor to "<<globalPos<<" offset "<<posOffset;
 #ifdef Q_OS_MACOS

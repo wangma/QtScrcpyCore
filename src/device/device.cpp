@@ -77,6 +77,7 @@ Device::Device(DeviceParams params, QObject *parent) : IDevice(parent), m_params
             return m_server->getControlSocket()->write(buffer.data(), buffer.length());
         }, m_params.gameScript, this);
         m_controller->setCameraMode(isCameraMode());
+        m_controller->setDisplayRotation(m_displayRotation);
     }
 
     m_stream = new Demuxer(this);
@@ -143,6 +144,14 @@ bool Device::isCameraMode() const
 bool Device::isFlexDisplay() const
 {
     return m_params.flexDisplay;
+}
+
+void Device::setDisplayRotation(int rotation)
+{
+    m_displayRotation = ((rotation % 360) + 360) % 360;
+    if (m_controller) {
+        m_controller->setDisplayRotation(m_displayRotation);
+    }
 }
 
 void Device::updateScript(QString script)

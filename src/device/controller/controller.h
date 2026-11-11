@@ -52,6 +52,8 @@ public:
     void mouseEvent(const QMouseEvent *from, const QSize &frameSize, const QSize &showSize);
     void wheelEvent(const QWheelEvent *from, const QSize &frameSize, const QSize &showSize);
     void keyEvent(const QKeyEvent *from, const QSize &frameSize, const QSize &showSize);
+    // 主机侧显示旋转角度（0/90/180/270），用于游戏模式下鼠标移动方向的换算
+    void setDisplayRotation(int rotation);
 
     // turn the screen on if it was off, press BACK otherwise
     // If the screen is off, it is turned on only on down
@@ -80,6 +82,8 @@ private:
     QSize m_pendingResize;
     bool m_resizeQueued = false;
     bool m_cameraMode = false;
+    // 主机侧显示旋转角度，inputConvert重建后需要继承该值
+    int m_displayRotation = 0;
 };
 
 #endif // CONTROLLER_H
