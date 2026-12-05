@@ -43,6 +43,8 @@ public:
     void mouseEvent(const QMouseEvent *from, const QSize &frameSize, const QSize &showSize) override;
     void wheelEvent(const QWheelEvent *from, const QSize &frameSize, const QSize &showSize) override;
     void keyEvent(const QKeyEvent *from, const QSize &frameSize, const QSize &showSize) override;
+    // 主机侧显示旋转角度，仅影响游戏模式鼠标移动方向换算
+    void setDisplayRotation(int rotation) override;
 
     void postGoBack() override;
     void postGoHome() override;
@@ -100,6 +102,8 @@ private:
     DeviceParams m_params;
     std::set<DeviceObserver*> m_deviceObservers;
     void* m_userData = nullptr;
+    // 主机侧显示旋转角度，controller创建后需要继承该值
+    int m_displayRotation = 0;
 };
 
 }

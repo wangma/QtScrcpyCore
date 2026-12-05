@@ -76,7 +76,16 @@ void Controller::updateScript(QString gameScript)
         m_inputConvert = new InputConvertNormal(this);
     }
     Q_ASSERT(m_inputConvert);
+    m_inputConvert->setDisplayRotation(m_displayRotation);
     connect(m_inputConvert, &InputConvertBase::grabCursor, this, &Controller::grabCursor);
+}
+
+void Controller::setDisplayRotation(int rotation)
+{
+    m_displayRotation = ((rotation % 360) + 360) % 360;
+    if (m_inputConvert) {
+        m_inputConvert->setDisplayRotation(m_displayRotation);
+    }
 }
 
 bool Controller::isCurrentCustomKeymap()
